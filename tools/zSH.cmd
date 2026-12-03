@@ -80,7 +80,6 @@ if NOT exist "%binariesdir%" (
 )
 
 echo Updates complete
-echo Writing build machine's start to BuildMachines.txt...
 
 for /f "tokens=1-3 delims=." %%a in ('date /t') do (
     set "day=%%a"
@@ -93,14 +92,14 @@ for /f "tokens=1-2 delims=: " %%a in ('time /t') do (
     set "minute=%%b"
 )
 
-set "day=%day: =%"
-set "month=%month: =%"
-set "year=%year: =%"
-set "hour=%hour: =%"
-set "minute=%minute: =%"
+::set "day=%day: =%"
+::set "month=%month: =%"
+::set "year=%year: =%"
+::set "hour=%hour: =%"
+::set "minute=%minute: =%"
 
-if 1%hour% LSS 110 set "hour=0%hour%"
-if 1%minute% LSS 110 set "minute=0%minute%"
+::if 1%hour% LSS 110 set "hour=0%hour%"
+::if 1%minute% LSS 110 set "minute=0%minute%"
 
 
 call "tools\shuser.cmd"
@@ -110,8 +109,9 @@ call "tools\shuser.cmd"
 ::call "tools\shuser.cmd"    
 ::)
 
-set "datetime=%day%-%month%-%year% %hour%-%minute%"
-echo %username% @ %computername% started %datetime% >> "%buildmachines%"
+::if "%_ArgVerbose" == "true" echo Writing build machine's start to BuildMachines.txt...
+::set "datetime=%day%-%month%-%year% %hour%-%minute%"
+::echo %username% @ %computername% started %datetime% >> "%buildmachines%"
 
 
 title Build Window: binaries in: %binariesdir%
@@ -131,10 +131,11 @@ echo zSH.cmd [Win64 Amd64] [Free^|Checked] [PocketPC] [Verbose]
 echo.
 echo Arguments:
 echo.
-echo   Amd64       Use AMD64 architecture (requires Win64)
+echo   Amd64       Use AMD64 architecture
 echo   Free        Free build configuration
-echo   PocketPC    Build for PocketPC
 echo   Verbose     Enable verbose output
+echo   NoBinplace  Skipps Binplacing while building
+echo   EditEnv     This opens and recalls your setenv file if you want to edit it
 echo.
 
 :EOF

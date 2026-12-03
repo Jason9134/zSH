@@ -2,11 +2,10 @@
 if "%_ArgVerbose%" == "true" @echo on
 
 set "zSHDrive=%~d0"
-set "zSHSourceRoot=%root%\src"
-set "zSHToolPath=%src%\tools"
+set "zSHSourceRoot=%zSHDrive%\src"
+set "zSHToolPath=%zSHSourceRoot%\tools"
 
 set "binariesdir=binaries"
-set "buildmachines=%zSHToolPath%\BuildMachines.txt"
 set "SELF=developer\%username%"
 
 
