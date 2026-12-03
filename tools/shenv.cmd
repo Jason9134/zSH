@@ -1,5 +1,5 @@
 @echo off
-if "_ArgVerbose=true" ( @echo on )
+if "%_ArgVerbose%" == "true" @echo on
 
 set "zSHDrive=%~d0"
 set "zSHSourceRoot=%root%\src"

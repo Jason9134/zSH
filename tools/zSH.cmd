@@ -6,86 +6,46 @@ set "_prodNameLong=zShellHost"
 set "_scriptName=zSH.cmd"
 
 
-set "_ArgAmd64      =false"
-set "_ArgChecked    =false"
-set "_ArgFree       =false"
-set "_ArgPocketPC   =false"
-set "_Argx86        =false"
-set "_ArgVerbose    =false"
-set "_ArgEditEnv    =false"
+set "_prodNameShort=zSH"
+set "_prodNameLong=zShellHost"
+set "_scriptName=zSH.cmd"
 
-set "_HasAmd64      =false"
-set "_HasPocketPC   =false"
-set "_HasFree       =false"
-set "_HasChecked    =false"
-set "_HasVerbose    =false"
-
+set "_ArgAmd64=false"
+set "_ArgChecked=false"
+set "_ArgFree=false"
+set "_ArgNoBinplace=false"
+set "_Argx86=false"
+set "_ArgVerbose=false"
+set "_ArgEditEnv=false"
 
 :parseArguments
 
-if "%~1"=="" goto validateArguments
+:NextArg
 
-if /I "%~1"=="Amd64" (
-    set "_HasAmd64=true"
-    shift
-    goto parseArguments
-)
+if "%1" == "help"           goto usage
+if "%1" == "-?"             goto usage
+if "%1" == "/?"             goto usage
+if "%1" == "-help"          goto usage
+if "%1" == "/help"          goto usage
 
-if /I "%~1"=="PocketPC" (
-    set "_HasPocketPC=true"
-    shift
-    goto parseArguments
-)
+if /I "%1" == "Amd64"            set "_ArgAmd64=true"       && goto ArgOk
+if /I "%1" == "Free"             set "_ArgFree=true"        && goto ArgOk
+if /I "%1" == "NoBinplace"       set "_ArgNoBinplace=true"  && goto ArgOk
+if /I "%1" == "Verbose"          set "_ArgVerbose=true"     && goto ArgOk
+if /I "%1" == "EnvEdit"          set "_ArgEnvEdit=true"     && goto ArgOk
 
-if /I "%~1"=="Free" (
-    set "_HasFree=true"
-    shift
-    goto parseArguments
-)
+if NOT "%1" == "" echo Unknown Argument: %1 && goto usage
 
-if /I "%~1"=="Checked" (
-    set "_HasChecked=true"
-    shift
-    goto parseArguments
-)
+if "%1" == "" goto Begin
 
-if /I "%~1"=="Verbose" (
-    set "_HasVerbose=true"
-    shift
-    goto parseArguments
-)
+:ArgOk
+shift
+goto NextArg
 
-echo Unknown argument: %~1
-echo.
-goto usage
+:Begin 
 
-
-:validateArguments
-if "%_HasPocketPC%"=="true" (
-    if "%_HasAmd64%"=="true" (
-        echo PocketPC must not be combined with Win64.
-        echo.
-        goto usage
-    )
-)
-
-if "%_HasFree%"=="true" if "%_HasChecked%"=="true" (
-    echo Free and Checked cannot be used together.
-    echo.
-    goto usage
-)
-
-
-if "%_HasAmd64%"=="true" ( set "_ArgAmd64=true" )
-
-if "%_HasPocketPC%"=="true" (
-    set "_ArgPocketPC=true"
-) else if not "%_HasWin64%"=="true" (
-    set "_Argx86=true"
-)
-
-if "%_HasFree%"=="true" ( set "_ArgFree=true" ) else ( set "_ArgChecked=true" )
-if "%_HasVerbose%"=="true" ( set "_ArgVerbose=true" )
+if NOT "%_ArgAmd64%"    == "true" ( set "_Argx86=true" )
+if NOT "%_ArgFree%"     == "true" ( set "_ArgChecked=true" )
 
 
 if "%zSH_ran%" == "1" (

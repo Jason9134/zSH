@@ -1,5 +1,5 @@
 @echo off
-if not defined zSH_ran (echo Please run this from a zSH prompt! && goto :eof)
+if NOT "%zSH_ran%" echo Please run this from a zSH prompt! && goto :EOF
 
     if "%1" == "logs" (
         rmdir /s /q "%build_logs%"
@@ -10,10 +10,11 @@ if not defined zSH_ran (echo Please run this from a zSH prompt! && goto :eof)
         rmdir /s /q "%binariesdir%"
     ) else if "%1" == "full" (
         rmdir /s /q "developer"
+        md developer
         rmdir /s /q "%binariesdir"
         rmdir /s /q "%build_logs%"
     ) else (
         echo Unknown Argument: "%1" 
         goto usage
     )
-:eof
+:EOF

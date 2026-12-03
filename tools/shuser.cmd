@@ -1,7 +1,7 @@
 @echo off
 if /I "%_ArgVerbose%" == "true" @echo on
-if /I "%_ArgEditEnv" == "true" goto EditEnv
-if NOT exist "%SELF%\setenv.cmd" goto setenvAlreadyExists
+if /I "%_ArgEditEnv%" == "true" goto EditEnv
+if exist "%SELF%\setenv.cmd" goto setenvAlreadyExists
 
 md "%SELF%"
 
