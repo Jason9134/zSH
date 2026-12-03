@@ -1,5 +1,6 @@
 @echo off
 if /I "%_ArgVerbose%" == "true" @echo on
+if /I "%_ArgEditEnv" == "true" goto EditEnv
 if NOT exist "%SELF%\setenv.cmd" goto setenvAlreadyExists
 
 md "%SELF%"
@@ -35,6 +36,7 @@ echo REM set EDITOR=^<**Your editor name here**^>                               
 echo REM                                                                                >>"%SELF%\setenv.cmd"
 echo goto :EOF                                                                          >>"%SELF%\setenv.cmd"
 
+:EditEnv
 start /wait notepad "%SELF%\setenv.cmd"
 
 :setenvAlreadyExists

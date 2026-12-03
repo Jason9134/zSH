@@ -88,7 +88,7 @@ if "%_HasFree%"=="true" ( set "_ArgFree=true" ) else ( set "_ArgChecked=true" )
 if "%_HasVerbose%"=="true" ( set "_ArgVerbose=true" )
 
 
-if "%zSH_ran%"=="1" (
+if "%zSH_ran%" == "1" (
     echo You don't need to run zSH in this session again.
     echo %_prodNameShort% already has been run in this session.
     echo.
@@ -99,12 +99,12 @@ if "%zSH_ran%"=="1" (
 
 call "tools\shenv.cmd"
 
-rem The following variables are merely there for building the
-rem window title and serve no other use. If those are modified
-rem without changing their properties and usages, this will
-rem cause an initialization break.
+REM The following variables are merely there for building the
+REM window title and serve no other use. If those are modified
+REM without changing their properties and usages, this will
+REM cause an initialization break.
 
-if "%_Argx86%"      == "true" ( set "_BuildArch = x86"   )
+if "%_Argx86%"       == "true" ( set "_BuildArch = x86"   )
 if "%_ArgAmd64%"     == "true" ( set "_BuildArch = amd64" )
 if "%_ArgPocketPC%"  == "true" ( set "_BuildArch = arm64" )
 if "%_ArgFree%"      == "true" ( set "_BuildType = fre"   )
@@ -115,7 +115,7 @@ if "%_ArgVerbose%" == "true" (
     echo Build Type: %_BuildType%
 )
 
-if not exist "%binariesdir%" (
+if NOT exist "%binariesdir%" (
     md "%binariesdir%"
 )
 
@@ -142,11 +142,13 @@ set "minute=%minute: =%"
 if 1%hour% LSS 110 set "hour=0%hour%"
 if 1%minute% LSS 110 set "minute=0%minute%"
 
-if exist "%SELF%\setenv.cmd" (
-    call "%SELF%\setenv.cmd"
-) else (
-    call "tools\shuser.cmd"
-)
+
+call "tools\shuser.cmd"
+::if exist "%SELF%\setenv.cmd" (
+::    call "%SELF%\setenv.cmd"
+::) else (
+::call "tools\shuser.cmd"    
+::)
 
 set "datetime=%day%-%month%-%year% %hour%-%minute%"
 echo %username% @ %computername% started %datetime% >> "%buildmachines%"
