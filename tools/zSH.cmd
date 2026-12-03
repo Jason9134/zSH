@@ -12,6 +12,7 @@ set "_ArgFree       =false"
 set "_ArgPocketPC   =false"
 set "_Argx86        =false"
 set "_ArgVerbose    =false"
+set "_ArgEditEnv    =false"
 
 set "_HasAmd64      =false"
 set "_HasPocketPC   =false"
@@ -104,10 +105,10 @@ rem without changing their properties and usages, this will
 rem cause an initialization break.
 
 if "%_Argx86%"      == "true" ( set "_BuildArch = x86"   )
-if "%_ArgAmd64"     == "true" ( set "_BuildArch = amd64" )
-if "%_ArgPocketPC"  == "true" ( set "_BuildArch = arm64" )
-if "%_ArgFree"      == "true" ( set "_BuildType = fre"   )
-if "%_ArgChecked"   == "true" ( set "_BuildType = chk"   )
+if "%_ArgAmd64%"     == "true" ( set "_BuildArch = amd64" )
+if "%_ArgPocketPC%"  == "true" ( set "_BuildArch = arm64" )
+if "%_ArgFree%"      == "true" ( set "_BuildType = fre"   )
+if "%_ArgChecked%"   == "true" ( set "_BuildType = chk"   )
 
 if "%_ArgVerbose%" == "true" (
     echo Build Arch: %_BuildArch%
@@ -153,7 +154,6 @@ echo %username% @ %computername% started %datetime% >> "%buildmachines%"
 
 title Build Window: binaries in: %binariesdir%
 
-echo Current user is now: %username%
 echo Current build machine is now: %computername%
 
 :end
@@ -176,4 +176,3 @@ echo   Verbose     Enable verbose output
 echo.
 
 :EOF
-exit /b 1

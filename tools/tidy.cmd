@@ -1,15 +1,19 @@
 @echo off
 if not defined zSH_ran (echo Please run this from a zSH prompt! && goto :eof)
 
-net session >nul 2>&1
-if %errorlevel% == 0 (
-    if "%1" == "full" (
+    if "%1" == "logs" (
+        rmdir /s /q "%build_logs%"
+    ) else if "%1" == "developer" (
+        rmdir /s /q developer
+        md developer
+    ) else if "%1" == "binaries" (
+        rmdir /s /q "%binariesdir%"
+    ) else if "%1" == "full" (
         rmdir /s /q "developer"
-        md "developer"
+        rmdir /s /q "%binariesdir"
+        rmdir /s /q "%build_logs%"
     ) else (
-        rmdir /s /q "developer\%username%"
+        echo Unknown Argument: "%1" 
+        goto usage
     )
-) else (
-    echo You need Administrator permissions to clear the developer directory!
-)
 :eof

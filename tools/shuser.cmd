@@ -1,10 +1,14 @@
+@echo off
+if /I "%_ArgVerbose%" == "true" @echo on
+if NOT exist "%SELF%\setenv.cmd" goto setenvAlreadyExists
+
 md "%SELF%"
 
 echo REM                                                                                >>"%SELF%\setenv.cmd"
 echo REM This is where you add your private build environment settings.                 >>"%SELF%\setenv.cmd"
 echo REM Usually, this only consists of your favorite editor settings.                  >>"%SELF%\setenv.cmd"
 echo REM                                                                                >>"%SELF%\setenv.cmd"
-echo REM If you want %_prodName% to use your editor(notepad is the default),            >>"%SELF%\setenv.cmd"
+echo REM If you want %_prodName% to use your editor (notepad is the default),           >>"%SELF%\setenv.cmd"
 echo REM set the editor variable in developer\%username%\edit.cmd                       >>"%SELF%\setenv.cmd"
 echo REM to your editor name.                                                           >>"%SELF%\setenv.cmd"
 echo REM                                                                                >>"%SELF%\setenv.cmd"
@@ -20,8 +24,8 @@ echo REM                                                                        
 echo REM                                                                                >>"%SELF%\setenv.cmd"
 echo if "%%COMPUTERNAME%%" == "%ComputerName%" goto Do%ComputerName%                    >>"%SELF%\setenv.cmd"
 echo REM                                                                                >>"%SELF%\setenv.cmd"
-echo echo %%COMPUTERNAME%% is unknown - Please update %%INIT%%\setenv.cmd               >>"%SELF%\setenv.cmd"
-echo goto :eof                                                                          >>"%SELF%\setenv.cmd"
+echo echo %%COMPUTERNAME%% is unknown - Please update %%SELF%%\setenv.cmd               >>"%SELF%\setenv.cmd"
+echo goto :EOF                                                                          >>"%SELF%\setenv.cmd"
 echo REM                                                                                >>"%SELF%\setenv.cmd"
 echo :Do%ComputerName%                                                                  >>"%SELF%\setenv.cmd"
 echo REM                                                                                >>"%SELF%\setenv.cmd"
@@ -29,6 +33,11 @@ echo REM *** Add your private environment settings for computer: %COMPUTERNAME% 
 echo REM path=%%path%%;^<**Your path here**^>                                           >>"%SELF%\setenv.cmd"
 echo REM set EDITOR=^<**Your editor name here**^>                                       >>"%SELF%\setenv.cmd"
 echo REM                                                                                >>"%SELF%\setenv.cmd"
-echo goto :eof                                                                          >>"%SELF%\setenv.cmd"
+echo goto :EOF                                                                          >>"%SELF%\setenv.cmd"
 
-start /wait notepad "%self%\setenv.cmd"
+start /wait notepad "%SELF%\setenv.cmd"
+
+:setenvAlreadyExists
+echo Current user is now: %username%
+
+:EOF

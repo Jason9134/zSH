@@ -1,14 +1,12 @@
 @echo off
-set "root=%~d0"
-set "src=%root%\src"
-set "toolsdir=%src%\tools"
-set "compilers=%toolsdir%\x86"
+if "_ArgVerbose=true" ( @echo on )
+
+set "zSHDrive=%~d0"
+set "zSHSourceRoot=%root%\src"
+set "zSHToolPath=%src%\tools"
 
 set "binariesdir=binaries"
-set "make=%compilers%\make.exe"
-set "gcc=%compilers%\gcc.exe"
-set "perl=%compilers%\perl.exe"
-set "buildmachines=%toolsdir%\BuildMachines.txt"
+set "buildmachines=%zSHToolPath%\BuildMachines.txt"
 set "SELF=developer\%username%"
 
 

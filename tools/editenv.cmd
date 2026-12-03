@@ -1,5 +1,5 @@
 @echo off
-if not zSH_ran == "1" (echo Please run this from a zShellHost prompt! && goto :eof)
-start /wait %editor% %self%\setenv.cmd
-call %self%\setenv.cmd
-:eof
+if NOT "%zSH_ran%" == "1" echo Please run this from a zShellHost prompt! && goto :EOF
+start /wait %EDITOR% %SELF%\setenv.cmd
+call %SELF%\setenv.cmd
+:EOF
